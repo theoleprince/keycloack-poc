@@ -302,3 +302,4 @@ Projet Railway `poc-keycloak` : `Postgres` + `keycloak` (`keycloak/Dockerfile`) 
 - Le realm est importé au build avec `api_url` = URL publique de l'API et le secret `laravel-importer` = `KC_IMPORTER_SECRET`. Import `IGNORE_EXISTING` : une modification du realm exige de vider la base Keycloak.
 - Redéployer : `railway up keycloak --path-as-root --service keycloak` / `railway up api --path-as-root --service api`.
 - APK de test : `cd mobile && flutter build apk --release --dart-define-from-file=env/railway.json` (signé avec la clé de debug).
+- Jeton réel sans PHP ni émulateur (TOTP déjà configuré, secret dans `scripts/.totp/<user>-railway.json`) : `python scripts/kc_token.py carol 'Carol#2026' globex > /tmp/carol.json`. Variables `KC_ISSUER` et `TOTP_STATE` pour viser un autre Keycloak.
