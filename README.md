@@ -286,3 +286,19 @@ Prérequis : `docker compose up -d`, `php artisan migrate:fresh --seed`, `php ar
 | curl, jetons réels | même `local_user_id` via Sanctum et Keycloak, mêmes notes, admin 403/200, carol cloisonnée (404 sur note acme) |
 | Keycloak arrêté | 503 `AUTH_PROVIDER_UNAVAILABLE` |
 | `flutter analyze` / `flutter test` | aucune erreur / 15 tests verts |
+
+---
+
+## Déploiement de test (Railway)
+
+Projet Railway `poc-keycloak` : `Postgres` + `keycloak` (`keycloak/Dockerfile`) + `api` (`api/Dockerfile`, SQLite éphémère, migrée et seedée au démarrage).
+
+| Service | URL |
+|---|---|
+| API | https://api-production-bda82fcf.up.railway.app (`/api/health`) |
+| Keycloak | https://keycloak-production-6a380cc0.up.railway.app (issuer `…/realms/plateforme`) |
+
+- Secrets et URLs : `.env.railway.local` (ignoré par git, modèle `.env.railway.example`).
+- Le realm est importé au build avec `api_url` = URL publique de l'API et le secret `laravel-importer` = `KC_IMPORTER_SECRET`. Import `IGNORE_EXISTING` : une modification du realm exige de vider la base Keycloak.
+- Redéployer : `railway up keycloak --path-as-root --service keycloak` / `railway up api --path-as-root --service api`.
+- APK de test : `cd mobile && flutter build apk --release --dart-define-from-file=env/railway.json` (signé avec la clé de debug).

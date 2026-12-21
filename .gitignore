@@ -2,3 +2,7 @@
 scripts/.totp/
 # Laravel / Flutter ont leurs propres .gitignore (api/, mobile/)
 .env
+
+# Secrets Railway
+.env.railway*
+!.env.railway.example

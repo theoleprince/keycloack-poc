@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Derrière le proxy Railway : IP client réelle (rate limit /discover) et HTTPS.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'tenant.user' => \App\Http\Middleware\SetTenantFromUser::class,
             'auth.any' => \App\Http\Middleware\AuthenticateAny::class,
